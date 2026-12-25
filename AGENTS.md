@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Dataset access goes only through `src/lib/catalog`; pages and components never import `src/data` directly. Why: one seam to swap for the Commerce API.
+- Dish data is read on the server (`*.server.ts` behind server functions), never bundled to the browser. Why: the file is large.
+- The chat UI only renders `ChatMessage`/`ToolActivity` supplied by a backend; no frontend-simulated AI or MCP activity. Why: owner requirement.
+- Planned backend pieces and their status live in `docs/ARCHITECTURE.md`; update it when one ships.
