@@ -23,7 +23,7 @@ export const Route = createFileRoute("/orders")({
   component: OrdersPage,
 });
 
-const API_URL = "http://https://twiggy-genie-7py9.onrender.com";
+const API_URL = "https://twiggy-genie-7py9.onrender.com";
 
 type Order = {
   order_id: string;
