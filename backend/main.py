@@ -39,6 +39,7 @@ app.add_middleware(
         "http://localhost:8081",
         "http://127.0.0.1:8081",
         "http://localhost:8080",
+        "https://twiggy-genie-six-alpha.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -272,7 +273,6 @@ class AddToCartRequest(BaseModel):
     quantity: int = Field(default=1, ge=1, le=20)
 
 
-# Add item to cart
 @app.post("/api/cart/items")
 def add_to_cart(
     request: AddToCartRequest,
@@ -367,7 +367,6 @@ def add_to_cart(
     }
 
 
-# View current user's cart
 @app.get("/api/cart")
 def view_cart(user=Depends(get_current_user)):
 
@@ -395,7 +394,6 @@ def view_cart(user=Depends(get_current_user)):
     }
 
 
-# Remove an item from cart
 @app.delete("/api/cart/items/{dish_id}")
 def remove_from_cart(
     dish_id: str,
@@ -492,7 +490,6 @@ def preview_order(
 
         subtotal += dish["price"] * item["quantity"]
 
-    # Orders above ₹2,000 require an additional confirmation
     if subtotal > 2000 and not request.high_value_confirmed:
         return {
             "status": "additional_confirmation_required",
@@ -502,7 +499,6 @@ def preview_order(
             "requires_additional_confirmation": True
         }
 
-    # Check user's budget after the high-value confirmation step
     if subtotal > user["budget"]:
         raise HTTPException(
             status_code=400,
@@ -591,7 +587,6 @@ def place_order(
             detail="Order exceeds your budget"
         )
 
-    # Create order
     order_id = f"TG{ORDER_COUNTER:05d}"
     ORDER_COUNTER += 1
 
@@ -607,10 +602,8 @@ def place_order(
 
     ORDERS[order_id] = order
 
-    # Consume confirmation ID
     del PREVIEWS[request.confirmation_id]
 
-    # Clear cart after successful order
     CARTS[user["user_id"]] = {
         "restaurant_id": None,
         "items": []
