@@ -27,7 +27,7 @@ export const Route = createFileRoute("/chat")({
   component: ChatPage,
 });
 
-const API_URL = "http://localhost:8000";
+const API_URL = "http://https://twiggy-genie-7py9.onrender.com";
 const suggestions = getPromptSuggestions(4);
 
 function ChatPage() {

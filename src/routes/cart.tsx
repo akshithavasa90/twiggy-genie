@@ -23,7 +23,7 @@ export const Route = createFileRoute("/cart")({
   component: CartPage,
 });
 
-const API_URL = "http://localhost:8000";
+const API_URL = "http://https://twiggy-genie-7py9.onrender.com";
 
 function CartPage() {
   const { lines, totals, setQuantity, clear } = useCart();
